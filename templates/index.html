@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Data Cleaner – Dynamic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Smart Data Cleaner – AI Data Quality Auditor</h1>
+        <p>Upload a CSV file to analyze data quality in real time.</p>
+
+        <input type="file" id="csvFile" accept=".csv">
+        <button id="analyzeBtn">Analyze</button>
+
+        <div id="result" style="display:none;">
+            <h2>📊 Data Health Report</h2>
+            <p><b>Rows:</b> <span id="rows"></span></p>
+            <p><b>Columns:</b> <span id="cols"></span></p>
+            <p><b>Duplicates:</b> <span id="duplicates"></span></p>
+            <p><b>Outliers:</b> <span id="outliers"></span></p>
+            <h3>Health Score: <span id="score"></span></h3>
+            <div id="recs"></div>
+            <canvas id="missingChart" width="400" height="200"></canvas>
+        </div>
+
+        <div id="error" class="error"></div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
